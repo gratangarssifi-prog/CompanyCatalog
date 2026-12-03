@@ -325,47 +325,42 @@
     <h3 style="margin:22px 0 10px;font-size:18px">أولاً: رفع CompanyCatalog.zip على GitHub Releases</h3>
     <div class="steps">
       <div class="step">
-        <h4>أنشئ المستودع</h4>
-        <p>من GitHub اضغط <code>New repository</code>، سمّه مثلاً <code>CompanyCatalog</code>، واجعله <code>Public</code> (مطلوب لتفعيل Pages المجاني).</p>
-      </div>
-      <div class="step">
         <h4>افتح صفحة Releases</h4>
-        <p>من تبويب <code>Releases</code> في المستودع ← <code>Create a new release</code>.</p>
+        <p>المستودع جاهز بالفعل: <code>gratangarssifi-prog/CompanyCatalog</code> — افتح تبويب <code>Releases</code> ← <code>Create a new release</code>.</p>
       </div>
       <div class="step">
         <h4>ارفع الملف</h4>
         <p>في خانة <code>Attach files</code> اسحب <code>CompanyCatalog.zip</code> (٧٠ ميجابايت) — انتظر حتى ينتهي الرفع، ثم اكتب عنواناً ووصفاً واختر <code>Publish release</code>.</p>
       </div>
       <div class="step">
-        <h4>انسخ رابط الملف المباشر</h4>
-        <p>من قائمة الملفات داخل الإصدار، اضغط على <code>CompanyCatalog.zip</code> ← انسخ الرابط من شريط المتصفح. الرابط النهائي يبدو هكذا:</p>
-        <div class="codeblock">https://github.com/اسم_الحساب/CompanyCatalog/releases/download/v1.0/CompanyCatalog.zip</div>
+        <h4>تأكد من الرابط</h4>
+        <p>بعد النشر يصبح رابط الملف المباشر جاهزاً ويعمل زر التحميل في هذه الصفحة:</p>
+        <div class="codeblock">https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.0/CompanyCatalog.zip</div>
       </div>
       <div class="step">
-        <h4>حدّث رابط التحميل في الصفحة</h4>
-        <p>في ملف <code>index.html</code> غيّر السطر المميّز بالأصفر إلى رابط Releases المباشر:</p>
-        <div class="codeblock">const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.0/CompanyCatalog.zip';</div>
+        <h4>عند إصدار نسخة جديدة</h4>
+        <p>غيّر الوسم في الرابط وفي <code>const DOWNLOAD_URL</code> (أسفل هذا الملف) إلى الوسم الجديد، مثل <code>v1.1</code>.</p>
       </div>
     </div>
 
-    <h3 style="margin:26px 0 10px;font-size:18px">ثانياً: نشر index.html عبر GitHub Pages</h3>
+    <h3 style="margin:26px 0 10px;font-size:18px">ثانياً: تفعيل GitHub Pages</h3>
     <div class="steps">
       <div class="step">
-        <h4>ارفع الصفحة</h4>
-        <p>في المستودع: <code>Add file</code> ← <code>Upload files</code> ← ارفع <code>index.html</code> (ومجلد <code>assets</code> إن أردت إظهار الأيقونة). اضغط <code>Commit changes</code>.</p>
+        <h4>الصفحة منشورة بالفعل</h4>
+        <p>تم رفع <code>index.html</code> إلى الفرع <code>main</code> في المستودع — لم يتبقَّ سوى تفعيل Pages من إعدادات المستودع.</p>
       </div>
       <div class="step">
         <h4>فعّل Pages</h4>
-        <p>من <code>Settings</code> ← <code>Pages</code> ← في <code>Build and deployment</code> اختر <code>Deploy from a branch</code> ثم <code>main</code> ومجلد <code>/ (root)</code>، ثم <code>Save</code>.</p>
+        <p>من <code>Settings</code> ← <code>Pages</code> ← في <code>Build and deployment</code> اختر <code>Deploy from a branch</code> ثم الفرع <code>main</code> ومجلد <code>/ (root)</code>، ثم <code>Save</code>.</p>
       </div>
       <div class="step">
         <h4>انتظر النشر</h4>
         <p>من ثانية إلى دقيقتين ستظهر رسالة <code>Your site is live at…</code>، والرابط يكون على الشكل:</p>
-        <div class="codeblock">https://اسم_الحساب.github.io/CompanyCatalog/</div>
+        <div class="codeblock">https://gratangarssifi-prog.github.io/CompanyCatalog/</div>
       </div>
       <div class="step">
-        <h4>اضبط رابط التحميل</h4>
-        <p>إن رفعت الأرشيف أيضاً إلى Releases فاستخدم رابطه المباشر (الخطوة 5 أعلاه). وإن أردت تحميل الملف من نفس موقع Pages، ارفع <code>CompanyCatalog.zip</code> إلى مجلد المستودع نفسه واترك الرابط النسبي <code>./CompanyCatalog.zip</code>.</p>
+        <h4>شارك الرابط</h4>
+        <p>هذا الرابط يعمل على أي جهاز/windows أو هاتف، والتحميل يتم مباشرة من زر التحميل أعلاه إلى ملف <code>CompanyCatalog.zip</code>.</p>
       </div>
     </div>
 
