@@ -194,7 +194,7 @@
   </p>
 
   <div class="cta">
-    <a class="btn" id="download-btn" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.0/CompanyCatalog-Setup.exe" download>
+    <a class="btn" id="download-btn" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.0.1/CompanyCatalog-Setup.exe" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
         <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
@@ -202,7 +202,7 @@
       تحميل CompanyCatalog-Setup.exe
     </a>
     <span class="meta">
-      النسخة <code id="ver-label">1.0</code> · نظام <code>Windows 10 / 11</code> ·
+      النسخة <code id="ver-label">1.0.1</code> · نظام <code>Windows 10 / 11</code> ·
       الحجم <code id="size-label">48.0 MB</code> · مثبّت Inno Setup
     </span>
     <span class="meta">النسخة المحمولة (ZIP) متاحة أيضاً في نفس الإصدار — رابطها أسفل.</span>
@@ -254,34 +254,34 @@
       <p>
         الرابط الحالي يشير إلى ملف <code>CompanyCatalog-Setup.exe</code> في إصدار <code>v1.0</code> على GitHub Releases. عند إصدار نسخة جديدة، غيّر <code>const DOWNLOAD_URL</code> في وسم <code>&lt;script&gt;</code> بالأسفل.
       </p>
-      <code>const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.0/CompanyCatalog-Setup.exe';</code>
+      <code>const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.0.1/CompanyCatalog-Setup.exe';</code>
     </div>
 
     <div class="grid">
       <div class="card">
         <h3><span class="ico">⬇️</span> رابط مباشر</h3>
         <p>زر التحميل في الأعلى يشير إلى هذا الرابط. اضغطه على أي جهاز لتحميل الملف.</p>
-        <p style="margin-top:10px"><a id="direct-link" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.0/CompanyCatalog-Setup.exe" download>CompanyCatalog-Setup.exe</a></p>
+        <p style="margin-top:10px"><a id="direct-link" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.0.1/CompanyCatalog-Setup.exe" download>CompanyCatalog-Setup.exe</a></p>
       </div>
       <div class="card">
         <h3><span class="ico">🔐</span> التحقق من السلامة</h3>
         <p>قارن البصمة التالية بعد التحميل مع <code>certutil -hashfile CompanyCatalog-Setup.exe SHA256</code>.</p>
         <div class="hashbox" style="margin-top:12px">
-          <code id="sha256">4a32b9cc4170820971dbfe51156eae89f8eb72a8c60006f7d117d92b5b686287</code>
+          <code id="sha256">b0afd24da853d3f13132d7f9b90d9d9bbee00024a5ece4cd9b05d9b79d7e4c4d</code>
           <button class="copybtn" id="copy-sha" type="button">نسخ</button>
         </div>
       </div>
       <div class="card">
         <h3><span class="ico">📦</span> محتوى الحزمة</h3>
         <p><code>CompanyCatalog.exe</code> + مجلد <code>_internal</code> (مكتبة Python وQt) + <code>assets</code> + <code>styles.qss</code>.</p>
-        <p style="margin-top:10px">لا يحتوي أي بيانات شخصية — قاعدة البيانات تُنشأ عند أول تشغيل داخل مجلد التثبيت.</p>
+        <p style="margin-top:10px">لا يحتوي أي بيانات شخصية — قاعدة البيانات تُنشأ عند أول تشغيل: داخل مجلد التثبيت إن كان قابلاً للكتابة، وإلا تلقائياً في <code>%LOCALAPPDATA%\CompanyCatalog</code>.</p>
       </div>
       <div class="card">
         <h3><span class="ico">🗜️</span> نسخة محمولة (بدون تثبيت)</h3>
         <p>نفس البرنامج في ملف <code>CompanyCatalog.zip</code> — فك الضغط فقط ثم شغّل <code>CompanyCatalog.exe</code>، دون تثبيت ولا صلاحيات.</p>
         <p style="margin-top:10px">
-          <a href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.0/CompanyCatalog.zip" download>CompanyCatalog.zip</a>
-          · 70.4 MB · SHA256 <code>f6537625…59272</code>
+          <a href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.0.1/CompanyCatalog.zip" download>CompanyCatalog.zip</a>
+          · 70.4 MB · SHA256 <code>74e998ba…50e0</code>
         </p>
       </div>
     </div>
@@ -304,7 +304,7 @@
       </div>
       <div class="step">
         <h4>اضبط مجلد التثبيت</h4>
-        <p>الافتراضي: <code>C:\Users\&lt;اسمك&gt;\AppData\Local\Programs\CompanyCatalog</code> — اتركه كما هو، فالتطبيق يكتب قاعدة البيانات بجانب ملفه التنفيذي.</p>
+        <p>الافتراضي: <code>C:\Users\&lt;اسمك&gt;\AppData\Local\Programs\CompanyCatalog</code> — اتركه كما هو، فالتطبيق يكتب قاعدة البيانات بجانب ملفه التنفيذي. وإذا ثبّتته في مجلد محمي للقراءة فقط (مثل <code>Program Files</code>) نقل التطبيق بياناته تلقائياً إلى <code>%LOCALAPPDATA%\CompanyCatalog</code> بدل أن يفشل.</p>
       </div>
       <div class="step">
         <h4>ابدأ العمل</h4>
@@ -320,7 +320,12 @@
     <div class="ok">
       <strong>أين تُحفظ بياناتك؟</strong>
       في ملف <code>company_catalog.db</code> بجانب <code>CompanyCatalog.exe</code>، ومعه مجلد <code>backups</code> للنسخ الاحتياطية.
+      إن كان مجلد البرنامج غير قابل للكتابة، ينقل التطبيق تلقائياً إلى <code>%LOCALAPPDATA%\CompanyCatalog</code> ويخبرك بذلك في أول تشغيل.
       انسخ هذا الملف لنقل التطبيق كاملاً إلى جهاز آخر.
+    </div>
+    <div class="note">
+      <strong>ما الجديد في هذه النسخة؟</strong>
+      إصلاح خطأ <code>unable to open database file</code> الذي كان يظهر عند تثبيت التطبيق في مجلد محمي للقراءة فقط مثل <code>Program Files</code> — الآن يُنشأ التطبيق قاعدة البيانات في مسار قابل للكتابة، ويعرض رسالة عربية واضحة إن تعذّر ذلك، بدل أن يتوقف بخطأ تقني.
     </div>
   </section>
 </div>
@@ -344,7 +349,7 @@
       <div class="step">
         <h4>تأكد من الرابط</h4>
         <p>بعد النشر يصبح رابط الملف المباشر جاهزاً ويعمل زر التحميل في هذه الصفحة:</p>
-        <div class="codeblock">https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.0/CompanyCatalog-Setup.exe</div>
+        <div class="codeblock">https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.0.1/CompanyCatalog-Setup.exe</div>
       </div>
       <div class="step">
         <h4>عند إصدار نسخة جديدة</h4>
@@ -409,8 +414,8 @@
         <tr><td>تشفير رمز الدخول</td><td><code>PBKDF2-HMAC-SHA256</code> — 120,000 دورة + ملح عشوائي</td></tr>
         <tr><td>الأيقونة</td><td><code>assets\app.ico</code> — 10 مقاسات (16 → 256)</td></tr>
         <tr><td>البناء</td><td><code>python -m PyInstaller --onedir --icon</code></td></tr>
-        <tr><td>المثبّت</td><td><code>Inno Setup 7</code> — 50,335,872 بايت (48.0 MB)</td></tr>
-        <tr><td>بصمة SHA256</td><td><code id="sha256b" style="word-break:break-all">4a32b9cc4170820971dbfe51156eae89f8eb72a8c60006f7d117d92b5b686287</code></td></tr>
+        <tr><td>المثبّت</td><td><code>Inno Setup 7</code> — 50,343,840 بايت (48.0 MB)</td></tr>
+        <tr><td>بصمة SHA256</td><td><code id="sha256b" style="word-break:break-all">b0afd24da853d3f13132d7f9b90d9d9bbee00024a5ece4cd9b05d9b79d7e4c4d</code></td></tr>
       </tbody>
     </table>
   </section>
@@ -475,16 +480,16 @@ if (logoEl) logoEl.src = 'data:image/png;base64,' + APP_LOGO_B64;
 /* =====================================================================
    ======  رابط التحميل — عدّل هذا السطر فقط  ==========================
    احتمال (1) الملف على GitHub Releases (رابط مباشر):
-       const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.0/CompanyCatalog-Setup.exe';
+       const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.0.1/CompanyCatalog-Setup.exe';
    احتمال (2) الملف بجوار الصفحة (لو رفعته مع index.html على Pages):
        const DOWNLOAD_URL = './CompanyCatalog-Setup.exe';
    ===================================================================== */
-const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.0/CompanyCatalog-Setup.exe';
+const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.0.1/CompanyCatalog-Setup.exe';
 
 /* إعدادات اختيارية: رقم النسخة وحجم الملف (حتى لا تحتاج لتعديل HTML) */
-const APP_VERSION = '1.0';
+const APP_VERSION = '1.0.1';
 const FILE_SIZE   = '48.0 MB';
-const SHA256      = '4a32b9cc4170820971dbfe51156eae89f8eb72a8c60006f7d117d92b5b686287';
+const SHA256      = 'b0afd24da853d3f13132d7f9b90d9d9bbee00024a5ece4cd9b05d9b79d7e4c4d';
 
 /* تطبيق الإعدادات على الصفحة */
 document.addEventListener('DOMContentLoaded', function () {
