@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CompanyCatalog — تحميل تطبيق الكتالوج والمبيعات</title>
+<meta name="description" content="تحميل CompanyCatalog: تطبيق سطح مكتب عربي لإدارة كتالوج المنتجات ومبيعات المتجر، يعمل محلياً بدون إنترنت على Windows 10/11.">
+<style>
+  :root{
+    --bg:#0b1120;
+    --bg-2:#0f172a;
+    --card:rgba(255,255,255,.05);
+    --card-brd:rgba(148,163,184,.18);
+    --txt:#e6edf7;
+    --muted:#94a3b8;
+    --brand:#2563eb;
+    --brand-2:#38bdf8;
+    --ok:#22c55e;
+    --warn:#f59e0b;
+    --radius:18px;
+    --shadow:0 18px 45px rgba(2,6,23,.45);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(56,189,248,.18), transparent 60%),
+      radial-gradient(800px 480px at 10% 0%, rgba(37,99,235,.20), transparent 55%),
+      var(--bg);
+    color:var(--txt);
+    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Arabic Typesetting",system-ui,sans-serif;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  a{color:var(--brand-2);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ===== Header ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,17,32,.82);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--card-brd);
+  }
+  .nav{display:flex;align-items:center;gap:14px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+  .brand img{width:34px;height:34px;border-radius:9px;background:#fff;padding:2px}
+  .nav .spacer{flex:1}
+  .nav a{font-size:14px;color:var(--muted);font-weight:600}
+  .nav a:hover{color:var(--txt);text-decoration:none}
+
+  /* ===== Hero ===== */
+  .hero{padding:64px 0 30px;text-align:center}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--card);border:1px solid var(--card-brd);
+    padding:7px 14px;border-radius:999px;font-size:13px;color:var(--muted);
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok)}
+  h1{
+    font-size:clamp(34px,6vw,58px);margin:18px 0 10px;line-height:1.15;
+    background:linear-gradient(90deg,#fff 10%,var(--brand-2) 90%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{color:var(--muted);font-size:clamp(15px,2.2vw,19px);max-width:640px;margin:0 auto}
+  .cta{margin:30px 0 14px;display:flex;flex-direction:column;align-items:center;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:12px;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    color:#06121f;font-weight:800;font-size:18px;
+    padding:16px 34px;border-radius:14px;border:0;cursor:pointer;
+    box-shadow:0 14px 34px rgba(37,99,235,.38);
+    transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(37,99,235,.5);filter:brightness(1.05);text-decoration:none}
+  .btn svg{width:22px;height:22px}
+  .meta{color:var(--muted);font-size:13.5px}
+  .meta code{background:var(--card);border:1px solid var(--card-brd);padding:2px 8px;border-radius:7px;color:var(--txt)}
+
+  /* ===== Cards / grid ===== */
+  section{padding:34px 0}
+  h2{font-size:clamp(22px,3.2vw,30px);margin:0 0 8px}
+  .lead{color:var(--muted);margin:0 0 22px}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .card{
+    background:var(--card);border:1px solid var(--card-brd);
+    border-radius:var(--radius);padding:20px;
+    backdrop-filter:blur(8px);box-shadow:var(--shadow);
+  }
+  .card h3{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:9px}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .ico{
+    width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg,rgba(37,99,235,.28),rgba(56,189,248,.22));
+    border:1px solid var(--card-brd);font-size:17px;flex:none;
+  }
+
+  /* ===== Placeholder box ===== */
+  .placeholder{
+    background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(239,68,68,.08));
+    border:1px dashed rgba(245,158,11,.55);border-radius:var(--radius);padding:20px 22px;margin:22px 0;
+  }
+  .placeholder h3{margin:0 0 8px;color:#fbbf24;display:flex;align-items:center;gap:9px;font-size:16.5px}
+  .placeholder p{margin:0 0 10px;color:#e2d3ae;font-size:14.5px}
+  .placeholder code{
+    display:block;background:#0b1120;border:1px solid rgba(245,158,11,.35);
+    color:#fde68a;padding:11px 13px;border-radius:10px;font-size:13px;direction:ltr;text-align:left;
+    overflow-x:auto;white-space:nowrap;
+  }
+
+  /* ===== Steps ===== */
+  .steps{counter-reset:s;display:grid;gap:14px}
+  .step{
+    counter-increment:s;position:relative;
+    background:var(--card);border:1px solid var(--card-brd);border-radius:var(--radius);
+    padding:18px 20px 18px 62px;
+  }
+  .step::before{
+    content:counter(s);position:absolute;left:18px;top:18px;
+    width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#06121f;font-weight:800;
+  }
+  .step h4{margin:0 0 4px;font-size:16.5px}
+  .step p{margin:0;color:var(--muted);font-size:14.5px}
+  .step code, .code{
+    background:#0b1120;border:1px solid var(--card-brd);color:#bae6fd;
+    padding:2px 8px;border-radius:7px;font-size:13px;direction:ltr;display:inline-block;
+  }
+  .codeblock{
+    background:#0b1120;border:1px solid var(--card-brd);border-radius:12px;
+    padding:14px 16px;margin-top:12px;direction:ltr;text-align:left;
+    color:#bae6fd;font-size:13px;overflow-x:auto;white-space:pre;
+  }
+
+  /* ===== Table ===== */
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{text-align:right;padding:11px 12px;border-bottom:1px solid var(--card-brd)}
+  th{color:var(--muted);font-weight:700;font-size:13.5px}
+  td code{direction:ltr;display:inline-block}
+
+  .hashbox{
+    display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+    background:#0b1120;border:1px solid var(--card-brd);border-radius:12px;padding:14px 16px;direction:ltr;
+  }
+  .hashbox code{color:#86efac;word-break:break-all;font-size:13px;background:transparent;border:0;padding:0}
+  .copybtn{
+    background:rgba(148,163,184,.14);border:1px solid var(--card-brd);color:var(--txt);
+    border-radius:9px;padding:7px 14px;cursor:pointer;font-size:13px;font-weight:700;font-family:inherit;
+  }
+  .copybtn:hover{background:rgba(148,163,184,.26)}
+
+  .note{
+    border-right:4px solid var(--warn);background:rgba(245,158,11,.09);
+    border-radius:12px;padding:14px 16px;margin:16px 0;color:#fde68a;font-size:14.5px;
+  }
+  .ok{
+    border-right:4px solid var(--ok);background:rgba(34,197,94,.09);
+    border-radius:12px;padding:14px 16px;margin:16px 0;color:#bbf7d0;font-size:14.5px;
+  }
+
+  footer{
+    border-top:1px solid var(--card-brd);margin-top:40px;padding:26px 0 40px;
+    color:var(--muted);font-size:13.5px;text-align:center;
+  }
+  @media (max-width:620px){
+    .step{padding:18px 18px 18px 56px}
+    .nav a.hide-sm{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAALJElEQVR42u1afUxUVxY/9703HwwMHXCAFcTBAqVCoLCV1EUT1EgCa0PLlql/VG0tkijVNqZpsmnT0m5WU21Mm7Utxiz+sfyhKbUSEsmS6ELtgrJbG0BsBORTJPJR5GOAefPuvWf/6HvsIMOXzqC7mV/yEpg38949557zOx/3APjhhx9++LEyQERit9vFzMxMCQAkABAfuKTMzEzJbreLiEj+r4QGgBmBCCGg1+vBYDCAJEmg0+nAYDCAXq8HQmbJLfpaGcSXghNCBABgAACBgYHw6aefRp46dSq5v78/2eVyxRoMhuiRkREGABAWFiY4nc6ewMDAjri4uOajR482Z2VlDcmyPKMMAOAAgP8LChABgImiCHfv3o3Iz8//Q1dX1yuiKP7WZrOFPPPMM/D0009DeHg4mM1mAAAYHR2FwcFB6OjogPb2dujp6RkaGxu7nJSUVHHt2rWLoig6OOdgt9vF8vJy9sSaOwAI6t+r0tLS/rRmzZqBnJwc/Prrr7G1tRURkSGiol70gUtBREVRFNbc3IwnTpzALVu2YGRkZHdmZuYfEdHgpuAnjiMEAICgoCDIysraFRoa2vXyyy/j5cuX0U1ATilFWZZRlmVUFAUVRUFK6ay/VXDtd5WVlbh9+3YMCQlp2r179+8NBoO7wp8IiOqCnkpISPjbs88+i+fOnUN1RzkuAE14xhhyzpFzPqMExhgqiqJZDS0pKUGbzYaJiYmfIaIOAKC4uFh4rJJrC6ipqfmN1Wr9V25uLg4ODiqIyCilSCnF3t5ePHXqFB49ehRPnjyJFRUV2NTUhE6nc17FPGANGlhrayvdtGkTxsbGViNi4KMqgTyq8J988gm/du3amhdffPFKXl7eutOnT1MAkCilIIoiEELgzTffhM7OToiJiQGHwwGDg4MwOjoKnHOIiYmB1NRUyM7OhvXr14PL5YITJ05AVVUVSJIEKSkpsHHjRjCZTJCfnw/BwcFAKVXy8/N1NTU1l8fGxnIJIdOICIQQXDEFqGGOIGKI2Wz+++uvv77hyy+/pJxzCQBAEP67KS6XC/R6/azfy7IMt27dgh9++AF+/PFHuHr1KgiCAIwxiIuLgw8//BAkSYLKykpoaWkBs9kMX3zxBVgsFiCEACGE5uXlSTdu3Lh8+/btHYQQioj8YZTw0H4fFBQENputcufOnYiICqUUOffs8po/U0qRMTbnvizLODAwgMPDw7gYNL6glLoyMzMxKSnppMFgADXh8j3sdrsoCAK88MILRcnJyTg5OenSCGyp4JwjY2yGBD3dc1fag8rV+OHOnTuumJgYfO211/K0ta0E6ZGqqqpYq9U6Vltby7Tw9ijQFLgcJWoRoqysjJvN5g5ENAMA8XV4FHU6HURHR/913759iIj0wR1cSaiKpzk5Obhhw4Y/S5LkOyvQws2xY8cSVq9ePd3W1sYRkXvy6RVWAPv++++51Wq9h4gWXyZJkiiKEBkZeeSNN95Q308XJSxfK0h9Ps3KysKEhIT9hBBQS26vV44EEY0hISG3q6urUUt2VgIa8y/ABbS0tBQtFsulgICAmdTc6+Zvt9s3p6Wl8cnJSa6R1wK7gnV1dXj+/PlZnz2EiePx48exsrJy1mcPvIv39vbiunXrHB988IFtqRniks2ktrZWIITwhoaGTdu2bSMmk4kyxiRRXJhvAgICICgo6OErLDWh2rt3L2hFkHuSpf2PiCQ6OprFx8cHVlZWbgKAntraWkHtIXiH/fV6PZjN5rOff/75Y2f/edxAeffddzEqKuozSZKWtMHCMvyfy7IsBgQExMfHx6udrcWJlnMOnHNv9BoAcXaWy9jcvkhCQgJMT0/bVMvk3lIAqK0oCQCeioqKmunteQJjbGaxgiDMMdmHYuBf8//ZJunmfuo9EhYWBoGBgTadTgdLaZ8Jy1wAOhwOprWx5vUVtQpczu4u10qcTidUV1cDpXTW56GhoTAyMoJuvUSvWcCMLjwRn7bjjDH46KOPYGBgYNbniyl3qVaiKaqpqQnefvvtOfd1Oh2oUcG7CkBEKC4uBr1eT5xOp0chEBEEQYDz58/DTz/9NGvB8z0TAGBgYACuXLmyJIVpz2toaIDExESQJGkWF4yPj4PZbBZVF/CuBXz88cdoNBpdQ0NDHhfLGANCCKSlpUFTU9OiAmn3hoeH4fr160u2GACAq1evQnp6+pzf/PLLL2AwGBxLtShhGQQoGo1GxeFw9HZ3d6vv9bzY5ORkaGxsXHKMT0pKgsOHD3uM8Z74BRGhra0NMjIy3PMAAADs7e2FiYmJVpfLtST5lmMBhDEGBoPhVktLi0eG1RafmpoKvb29c5j6UUmQcw6EEOjr6wOHwwEpKSlzIkRzczMYjcabqlsQbyoAKaVgMplqVHMV5hMuMTER+vv7YWhoaIYbvEGC2nesViuUl5dDaGjoLMuYmpoSb9y4wcPDw+s551BcXMy9fegBZWVla6Kjoyfa29txvlKYUor79+/H7u5uXKhe8EFJjBERER2IaPTVyZcQEBAA4eHhVceOHeMrkQ7PV226K179jnLo0CG0Wq1/URuwok96gQAAO3bsyE9PT0dZluli1aCvobXRBgcHWWxsrGK321N9dmCinf0hYkBYWNjN0tJS7sueAOccL126hA6HY7EiiKoh+oLRaPR+L8CTFdjt9p3r16/HiYkJZaFmxULNT+3SukbapXWBXS4XxsfHY2Njo0er0voAPT09dO3atbywsDB9RTrDACCYTCZYu3Zt9VtvvYWISF0ul9ctoKurC1evXo1DQ0MeyVQrgV966SVMSEg4re6+uFInwaSmpibGYrEMnjt3jiEiW0wJlFKcmprC8fFxHBoawrt372JXVxe2tbVhS0sLXr9+Hevr67GmpgbPnj2LcXFxWFRU5HH31XfR48ePY0RERA8ihqjuuSzmf9jGIbfb7eLWrVu7d+/eXXj48OGK6OholpGRgYqiEE95OOcc9uzZA42NjSCK4kzio+UAWjIjCALo9XpARHjnnXfg4MGDoJ77zTxLURTQ6XT8woULwpEjRxzvvffeK4SQ+8XFxcJKHo0BAEg6nQ62b99+ICIiAuvr66lmCZ44obOzE3/++Wfs7OzEvr4+HB4exvHxcZycnESn0+kx5Lk/h3M+cxhSUVHBw8PDWVFRUf5K+f2CrfLNmzcfiIqKwu+++04biMBHiQ4aGXrIB5SSkhKMiIhgBQUFOwVB8EkLfNlK0Ov1sG/fvj2rVq2aeP/999Hlcim/ysFmzvU0xvcUCTwdi7kPSyAiGx0dpYWFhRgcHNx/4MCBrWoq/tiFnzUl8tVXX6WEhobWZmRk4MWLFzVrYPNNg3gKiQ8MRzBEpGVlZZiamooxMTEX6+rqbO7vfJIgqQmT8Pzzzx+0WCztOTk5+M033+D9+/e522AUm2d0hmsCIyK9d+8elpaW4pYtW9Bqtbbk5ubuDQ4Ohsft80s6QFEVYY6Pjz8UFhb275SUFCwoKMDS0lJsaGjA/v5+nJiY4LIsc6fTycfGxvidO3ewvr4eS0pKcNeuXZiYmIiRkZH/3LhxY4F7gePNNJf42CWYIAgQGBgI2dnZv6urq9vmdDozjEZjok6nW2WxWMza5IgsyzA6Ojo+NTXVJ0lSByHkH9nZ2TXffvtt08TExMyue3tG0NdjZtrcINNqdp1OB9PT0wGvvvrqUwaDwXbz5k1BFEXy3HPPUc5515kzZ0ZMJhOTZdm9SeKTKdGVhDYvLC2xUBEAQFqJEbjHNWhIVJOeJWB5eTl360H64Ycffvjhhx9++OGHH374DP8BvK7kw517UBkAAAAASUVORK5CYII=" alt="CompanyCatalog">
+      <span>CompanyCatalog</span>
+    </div>
+    <div class="spacer"></div>
+    <a href="#download">تحميل</a>
+    <a href="#install" class="hide-sm">التثبيت</a>
+    <a href="#github">النشر على GitHub</a>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<div class="wrap hero">
+  <span class="pill"><span class="dot"></span> يعمل محلياً بالكامل بدون إنترنت</span>
+  <h1>CompanyCatalog</h1>
+  <p class="sub">
+    تطبيق سطح مكتب لإدارة كتالوج المنتجات وحساب مبيعات المتجر —
+    بواجهة عربية RTL، رمز دخول محمي، وقاعدة بيانات SQLite على جهازك وحده.
+  </p>
+
+  <div class="cta">
+    <a class="btn" id="download-btn" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.0/CompanyCatalog.zip" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      تحميل CompanyCatalog.zip
+    </a>
+    <span class="meta">
+      النسخة <code id="ver-label">1.0</code> · نظام <code>Windows 10 / 11</code> ·
+      الحجم <code id="size-label">70.4 MB</code>
+    </span>
+  </div>
+</div>
+
+<!-- ===================== FEATURES ===================== -->
+<div class="wrap">
+  <section id="features">
+    <h2>ماذا يقدّم التطبيق؟</h2>
+    <p class="lead">كل شيء محلي: لا خوادم، لا حسابات، لا تتبّع.</p>
+    <div class="grid">
+      <div class="card">
+        <h3><span class="ico">🔐</span> رمز دخول آمن</h3>
+        <p>أرقام وحروف، 4 خانات فأكثر، يُخزَّن كـ PBKDF2‑SHA256 مع ملح عشوائي — لا تُحفظ كلمة المرور أبداً.</p>
+      </div>
+      <div class="card">
+        <h3><span class="ico">🖼️</span> صور المنتجات</h3>
+        <p>صورة كبيرة داخل كل بطاقة، وبنقرة واحدة تُفتح نافذة معاينة بالحجم الكامل.</p>
+      </div>
+      <div class="card">
+        <h3><span class="ico">🧮</span> حاسبة العميل</h3>
+        <p>لوحة سريعة مع إضافة المنتجات، خصم الكميات، «مسح الكل»، و«تأكيد البيع» مع خصم المخزون.</p>
+      </div>
+      <div class="card">
+        <h3><span class="ico">📊</span> إحصاءات وبحث</h3>
+        <p>شريط إحصاءات علوي (عدد المنتجات، التصنيفات، المخزون المنخفض) وبحث فوري بالاسم أو الكود.</p>
+      </div>
+      <div class="card">
+        <h3><span class="ico">🗂️</span> تصنيفات</h3>
+        <p>تصنيفات قابلة للإضافة مع عدّاد لكل تصنيف، وتصفية فورية للكتالوج.</p>
+      </div>
+      <div class="card">
+        <h3><span class="ico">💾</span> نسخ احتياطي</h3>
+        <p>نسخة احتياطية ZIP لملفات القاعدة والصور، وزر قفل/تسجيل خروج لإخفاء التطبيق فوراً.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== DOWNLOAD ===================== -->
+<div class="wrap">
+  <section id="download">
+    <h2>تحميل النسخة</h2>
+    <p class="lead">ملف واحد يحتوي كل شيء: البرنامج، مكتبة Qt، ملفات التصميم، والأيقونة.</p>
+
+    <div class="placeholder">
+      <h3>⚠️ مكان رابط التحميل — الرابط الحالي مفعّل (عدّله فقط عند تغيير الإصدار)</h3>
+      <p>
+        الرابط الحالي يشير إلى ملف <code>CompanyCatalog.zip</code> في إصدار <code>v1.0</code> على GitHub Releases. عند إصدار نسخة جديدة، غيّر <code>const DOWNLOAD_URL</code> في وسم <code>&lt;script&gt;</code> بالأسفل.
+      </p>
+      <code>const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.0/CompanyCatalog.zip';</code>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3><span class="ico">⬇️</span> رابط مباشر</h3>
+        <p>زر التحميل في الأعلى يشير إلى هذا الرابط. اضغطه على أي جهاز لتحميل الملف.</p>
+        <p style="margin-top:10px"><a id="direct-link" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.0/CompanyCatalog.zip" download>CompanyCatalog.zip</a></p>
+      </div>
+      <div class="card">
+        <h3><span class="ico">🔐</span> التحقق من السلامة</h3>
+        <p>قارن البصمة التالية بعد التحميل مع <code>certutil -hashfile CompanyCatalog.zip SHA256</code>.</p>
+        <div class="hashbox" style="margin-top:12px">
+          <code id="sha256">f653762521960b48c3cbe2ad33b772e519988a5c3e26647208316f4043759272</code>
+          <button class="copybtn" id="copy-sha" type="button">نسخ</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="ico">📦</span> محتوى الأرشيف</h3>
+        <p><code>CompanyCatalog.exe</code> في الجذر، ومعه <code>_internal</code> (مكتبة Qt) و<code>assets</code> و<code>styles.qss</code>.</p>
+        <p style="margin-top:10px">لا تحتوي الحزمة على أي بيانات شخصية — قاعدة البيانات تُنشأ عند أول تشغيل.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== INSTALL ===================== -->
+<div class="wrap">
+  <section id="install">
+    <h2>التثبيت والتشغيل في 4 خطوات</h2>
+    <p class="lead">لا تثبيت ولا صلاحيات إدارية — فقط فك ضغط وتشغيل.</p>
+    <div class="steps">
+      <div class="step">
+        <h4>حمّل الملف</h4>
+        <p>اضغط زر التحميل أعلاه، انتظر انتهاء تنزيل <code>CompanyCatalog.zip</code> كاملاً.</p>
+      </div>
+      <div class="step">
+        <h4>فك الضغط في مجلد دائم</h4>
+        <p>كليك يمين على الملف ← <code>استخراج الكل</code> (Extract All) ← اختر مجلداً ثابتاً مثل <code>C:\CompanyCatalog</code> ولا تحذفه لاحقاً، لأن قاعدة البيانات تُحفظ بجانب البرنامج.</p>
+      </div>
+      <div class="step">
+        <h4>شغّل البرنامج</h4>
+        <p>دبل كليك على <code>CompanyCatalog.exe</code>. عند أول تشغيل سيطلب منك إنشاء رمز دخول (4 خانات فأكثر) واسم المتجر.</p>
+      </div>
+      <div class="step">
+        <h4>ابدأ العمل</h4>
+        <p>أضف منتجاتك من «إدارة السلع»، صنّفها، ثم افتح «حاسبة العميل» لإتمام عملية بيع وخصم الكميات.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>رسالة من Windows SmartScreen؟</strong>
+      لأن التطبيق غير موقّع رقمياً قد تظهر رسالة «Windows protected your PC».
+      اضغط <code>More info</code> ← <code>Run anyway</code>. هذا متوقّع لأي تطبيق Python غير موقّع.
+    </div>
+    <div class="ok">
+      <strong>أين تُحفظ بياناتك؟</strong>
+      في ملف <code>company_catalog.db</code> بجانب <code>CompanyCatalog.exe</code>، ومعه مجلد <code>backups</code> للنسخ الاحتياطية.
+      انسخ هذا الملف لنقل التطبيق كاملاً إلى جهاز آخر.
+    </div>
+  </section>
+</div>
+
+<!-- ===================== GITHUB ===================== -->
+<div class="wrap">
+  <section id="github">
+    <h2>النشر: GitHub Releases + GitHub Pages</h2>
+    <p class="lead">ارفع الأرشيف على Releases، وانشر هذه الصفحة على Pages — فيصير الرابط قابلاً للمشاركة.</p>
+
+    <h3 style="margin:22px 0 10px;font-size:18px">أولاً: رفع CompanyCatalog.zip على GitHub Releases</h3>
+    <div class="steps">
+      <div class="step">
+        <h4>أنشئ المستودع</h4>
+        <p>من GitHub اضغط <code>New repository</code>، سمّه مثلاً <code>CompanyCatalog</code>، واجعله <code>Public</code> (مطلوب لتفعيل Pages المجاني).</p>
+      </div>
+      <div class="step">
+        <h4>افتح صفحة Releases</h4>
+        <p>من تبويب <code>Releases</code> في المستودع ← <code>Create a new release</code>.</p>
+      </div>
+      <div class="step">
+        <h4>ارفع الملف</h4>
+        <p>في خانة <code>Attach files</code> اسحب <code>CompanyCatalog.zip</code> (٧٠ ميجابايت) — انتظر حتى ينتهي الرفع، ثم اكتب عنواناً ووصفاً واختر <code>Publish release</code>.</p>
+      </div>
+      <div class="step">
+        <h4>انسخ رابط الملف المباشر</h4>
+        <p>من قائمة الملفات داخل الإصدار، اضغط على <code>CompanyCatalog.zip</code> ← انسخ الرابط من شريط المتصفح. الرابط النهائي يبدو هكذا:</p>
+        <div class="codeblock">https://github.com/اسم_الحساب/CompanyCatalog/releases/download/v1.0/CompanyCatalog.zip</div>
+      </div>
+      <div class="step">
+        <h4>حدّث رابط التحميل في الصفحة</h4>
+        <p>في ملف <code>index.html</code> غيّر السطر المميّز بالأصفر إلى رابط Releases المباشر:</p>
+        <div class="codeblock">const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.0/CompanyCatalog.zip';</div>
+      </div>
+    </div>
+
+    <h3 style="margin:26px 0 10px;font-size:18px">ثانياً: نشر index.html عبر GitHub Pages</h3>
+    <div class="steps">
+      <div class="step">
+        <h4>ارفع الصفحة</h4>
+        <p>في المستودع: <code>Add file</code> ← <code>Upload files</code> ← ارفع <code>index.html</code> (ومجلد <code>assets</code> إن أردت إظهار الأيقونة). اضغط <code>Commit changes</code>.</p>
+      </div>
+      <div class="step">
+        <h4>فعّل Pages</h4>
+        <p>من <code>Settings</code> ← <code>Pages</code> ← في <code>Build and deployment</code> اختر <code>Deploy from a branch</code> ثم <code>main</code> ومجلد <code>/ (root)</code>، ثم <code>Save</code>.</p>
+      </div>
+      <div class="step">
+        <h4>انتظر النشر</h4>
+        <p>من ثانية إلى دقيقتين ستظهر رسالة <code>Your site is live at…</code>، والرابط يكون على الشكل:</p>
+        <div class="codeblock">https://اسم_الحساب.github.io/CompanyCatalog/</div>
+      </div>
+      <div class="step">
+        <h4>اضبط رابط التحميل</h4>
+        <p>إن رفعت الأرشيف أيضاً إلى Releases فاستخدم رابطه المباشر (الخطوة 5 أعلاه). وإن أردت تحميل الملف من نفس موقع Pages، ارفع <code>CompanyCatalog.zip</code> إلى مجلد المستودع نفسه واترك الرابط النسبي <code>./CompanyCatalog.zip</code>.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>ملاحظة عن حجم الملف:</strong> GitHub Releases يسمح بملفات حتى 2 GB للملف الواحد، لذا 70 MB لا مشكلة.
+      أما Pages فحدّ depictions فيه 1 GB للموقع — ضع الحزمة على Releases واستخدم رابطاً مباشراً.
+    </div>
+  </section>
+</div>
+
+<!-- ===================== FAQ ===================== -->
+<div class="wrap">
+  <section id="faq">
+    <h2>أسئلة سريعة</h2>
+    <div class="grid">
+      <div class="card">
+        <h3><span class="ico">💾</span> أين تُحفظ البيانات؟</h3>
+        <p>في <code>company_catalog.db</code> بجانب البرنامج، مع صور المنتجات في <code>assets\products</code>.</p>
+      </div>
+      <div class="card">
+        <h3><span class="ico">🔄</span> هل يعمل بدون إنترنت؟</h3>
+        <p>نعم 100%. لا يتصل التطبيق بأي خادم ولا يرسل أي بيانات — كل شيء على جهازك.</p>
+      </div>
+      <div class="card">
+        <h3><span class="ico">🧑‍💻</span> هل ينقل بياناتي؟</h3>
+        <p>انقل مجلد <code>CompanyCatalog</code> كاملاً (أو خذ نسخة احتياطية من داخل التطبيق) — لا حاجة لإعادة الإعداد.</p>
+      </div>
+    </div>
+
+    <h3 style="margin:26px 0 10px;font-size:18px">المواصفات التقنية</h3>
+    <table>
+      <thead><tr><th>البند</th><th>القيمة</th></tr></thead>
+      <tbody>
+        <tr><td>نظام التشغيل</td><td><code>Windows 10 / 11</code> (64 بت)</td></tr>
+        <tr><td>الواجهة</td><td><code>Python 3 + PySide6 (Qt 6)</code></td></tr>
+        <tr><td>قاعدة البيانات</td><td><code>SQLite</code> — ملف واحد</td></tr>
+        <tr><td>تشفير رمز الدخول</td><td><code>PBKDF2-HMAC-SHA256</code> — 120,000 دورة + ملح عشوائي</td></tr>
+        <tr><td>الأيقونة</td><td><code>assets\app.ico</code> — 10 مقاسات (16 → 256)</td></tr>
+        <tr><td>البناء</td><td><code>python -m PyInstaller --onedir --icon</code></td></tr>
+        <tr><td>بصمة SHA256</td><td><code id="sha256b" style="word-break:break-all">f653762521960b48c3cbe2ad33b772e519988a5c3e26647208316f4043759272</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <strong>CompanyCatalog</strong> — تطبيق كتالوج ومبيعات عربي يعمل محلياً بدون إنترنت.
+    <br>صُمِّم لـ Windows 10/11 · جميع البيانات تبقى على جهازك.
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   ======  رابط التحميل — عدّل هذا السطر فقط  ==========================
+   احتمال (1) الملف بجوار الصفحة (نشره مع index.html على Pages):
+       const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.0/CompanyCatalog.zip';
+   احتمال (2) الملف على GitHub Releases (رابط مباشر):
+       const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.0/CompanyCatalog.zip';
+   ===================================================================== */
+const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.0/CompanyCatalog.zip';
+
+/* إعدادات اختيارية: رقم النسخة وحجم الملف (حتى لا تحتاج لتعديل HTML) */
+const APP_VERSION = '1.0';
+const FILE_SIZE   = '70.4 MB';
+const SHA256      = 'f653762521960b48c3cbe2ad33b772e519988a5c3e26647208316f4043759272';
+
+/* تطبيق الإعدادات على الصفحة */
+document.addEventListener('DOMContentLoaded', function () {
+  var btn   = document.getElementById('download-btn');
+  var link  = document.getElementById('direct-link');
+  var ver   = document.getElementById('ver-label');
+  var size  = document.getElementById('size-label');
+  var sha   = document.getElementById('sha256');
+  var shaB  = document.getElementById('sha256b');
+
+  if (btn)  { btn.setAttribute('href', DOWNLOAD_URL); btn.setAttribute('download', 'CompanyCatalog.zip'); }
+  if (link) { link.setAttribute('href', DOWNLOAD_URL); link.setAttribute('download', 'CompanyCatalog.zip'); }
+  if (ver)  { ver.textContent = APP_VERSION; }
+  if (size) { size.textContent = FILE_SIZE; }
+  if (sha)  { sha.textContent = SHA256; }
+  if (shaB) { shaB.textContent = SHA256; }
+
+  var copy = document.getElementById('copy-sha');
+  if (copy) {
+    copy.addEventListener('click', function () {
+      var text = SHA256;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () {
+          copy.textContent = 'تم النسخ ✓';
+          setTimeout(function () { copy.textContent = 'نسخ'; }, 1800);
+        });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        copy.textContent = 'تم النسخ ✓';
+        setTimeout(function () { copy.textContent = 'نسخ'; }, 1800);
+      }
+    });
+  }
+});
+</script>
+</body>
+</html>
