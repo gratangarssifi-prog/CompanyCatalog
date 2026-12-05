@@ -194,7 +194,7 @@
   </p>
 
   <div class="cta">
-    <a class="btn" id="download-btn" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.0/CompanyCatalog-Setup.exe" download>
+    <a class="btn" id="download-btn" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.1/CompanyCatalog-Setup.exe" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
         <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
@@ -202,7 +202,7 @@
       تحميل CompanyCatalog-Setup.exe
     </a>
     <span class="meta">
-      النسخة <code id="ver-label">1.1.0</code> · نظام <code>Windows 10 / 11</code> ·
+      النسخة <code id="ver-label">1.1.1</code> · نظام <code>Windows 10 / 11</code> ·
       الحجم <code id="size-label">49.9 MB</code> · مثبّت Inno Setup
     </span>
     <span class="meta">النسخة المحمولة (ZIP) متاحة أيضاً في نفس الإصدار — رابطها أسفل.</span>
@@ -239,6 +239,11 @@
         <h3><span class="ico">💾</span> نسخ احتياطي</h3>
         <p>نسخة احتياطية ZIP لملفات القاعدة والصور، وزر قفل/تسجيل خروج لإخفاء التطبيق فوراً.</p>
       </div>
+      <div class="card">
+        <h3><span class="ico">☁️</span> مزامنة بين الأجهزة</h3>
+        <p>من الإعدادات: الصق رابط مشروع Supabase ومفتاحه ⇒ المزامنة تعمل تلقائياً في الخلفية بلا أي زر،
+           وتُحفظ التعديلات محلياً عند انقطاع الإنترنت وتُرفع فور عودة الاتصال.</p>
+      </div>
     </div>
   </section>
 </div>
@@ -254,20 +259,20 @@
       <p>
         الرابط الحالي يشير إلى ملف <code>CompanyCatalog-Setup.exe</code> في إصدار <code>v1.0</code> على GitHub Releases. عند إصدار نسخة جديدة، غيّر <code>const DOWNLOAD_URL</code> في وسم <code>&lt;script&gt;</code> بالأسفل.
       </p>
-      <code>const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.0/CompanyCatalog-Setup.exe';</code>
+      <code>const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.1/CompanyCatalog-Setup.exe';</code>
     </div>
 
     <div class="grid">
       <div class="card">
         <h3><span class="ico">⬇️</span> رابط مباشر</h3>
         <p>زر التحميل في الأعلى يشير إلى هذا الرابط. اضغطه على أي جهاز لتحميل الملف.</p>
-        <p style="margin-top:10px"><a id="direct-link" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.0/CompanyCatalog-Setup.exe" download>CompanyCatalog-Setup.exe</a></p>
+        <p style="margin-top:10px"><a id="direct-link" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.1/CompanyCatalog-Setup.exe" download>CompanyCatalog-Setup.exe</a></p>
       </div>
       <div class="card">
         <h3><span class="ico">🔐</span> التحقق من السلامة</h3>
         <p>قارن البصمة التالية بعد التحميل مع <code>certutil -hashfile CompanyCatalog-Setup.exe SHA256</code>.</p>
         <div class="hashbox" style="margin-top:12px">
-          <code id="sha256">65db57d9b52a7419c355046ec6f0c748978cdd794eba22775dea08923f03e03a</code>
+          <code id="sha256">1ce8c3ddc4ed1907f52af132a24447ff99dfd007a5b9642dc1e0986366e3f5c8</code>
           <button class="copybtn" id="copy-sha" type="button">نسخ</button>
         </div>
       </div>
@@ -280,8 +285,8 @@
         <h3><span class="ico">🗜️</span> نسخة محمولة (بدون تثبيت)</h3>
         <p>نفس البرنامج في ملف <code>CompanyCatalog.zip</code> — فك الضغط فقط ثم شغّل <code>CompanyCatalog.exe</code>، دون تثبيت ولا صلاحيات.</p>
         <p style="margin-top:10px">
-          <a href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.0/CompanyCatalog.zip" download>CompanyCatalog.zip</a>
-          · 72.4 MB · SHA256 <code>65492a8e…b802</code>
+          <a href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.1/CompanyCatalog.zip" download>CompanyCatalog.zip</a>
+          · 70.7 MB · SHA256 <code>8636f61c…70e9</code>
         </p>
       </div>
     </div>
@@ -324,8 +329,11 @@
       انسخ هذا الملف لنقل التطبيق كاملاً إلى جهاز آخر.
     </div>
     <div class="note">
-      <strong>ما الجديد في هذه النسخة؟</strong>
-      إصلاح خطأ <code>unable to open database file</code> الذي كان يظهر عند تثبيت التطبيق في مجلد محمي للقراءة فقط مثل <code>Program Files</code> — الآن يُنشأ التطبيق قاعدة البيانات في مسار قابل للكتابة، ويعرض رسالة عربية واضحة إن تعذّر ذلك، بدل أن يتوقف بخطأ تقني.
+      <strong>ما الجديد في هذه النسخة (v1.1.1)؟</strong>
+      إصلاح المزامنة السحابية التي كانت لا تعمل: كانت خيوط المزامنة لا تنتهي بعد أول دورة (فتُرفض كل دورة لاحقة)،
+      وكان ضبط بيانات Supabase ممكناً فقط بتعديل ملف المصدر داخل الحزمة — صار الآن خانتان في
+      <code>الإعدادات</code> مع زر «اختبار الاتصال»، إلى جانب إصلاح خطأ في استقبال السجلات القادمة من السحابة.
+      المزامنة تبقى تلقائية وصامتة بلا زر ولا شارة في الشاشة الرئيسية.
     </div>
   </section>
 </div>
@@ -349,7 +357,7 @@
       <div class="step">
         <h4>تأكد من الرابط</h4>
         <p>بعد النشر يصبح رابط الملف المباشر جاهزاً ويعمل زر التحميل في هذه الصفحة:</p>
-        <div class="codeblock">https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.0/CompanyCatalog-Setup.exe</div>
+        <div class="codeblock">https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.1/CompanyCatalog-Setup.exe</div>
       </div>
       <div class="step">
         <h4>عند إصدار نسخة جديدة</h4>
@@ -414,8 +422,8 @@
         <tr><td>تشفير رمز الدخول</td><td><code>PBKDF2-HMAC-SHA256</code> — 120,000 دورة + ملح عشوائي</td></tr>
         <tr><td>الأيقونة</td><td><code>assets\app.ico</code> — 10 مقاسات (16 → 256)</td></tr>
         <tr><td>البناء</td><td><code>python -m PyInstaller --onedir --icon</code></td></tr>
-        <tr><td>المثبّت</td><td><code>Inno Setup 7</code> — 52,329,930 بايت (49.9 MB)</td></tr>
-        <tr><td>بصمة SHA256</td><td><code id="sha256b" style="word-break:break-all">65db57d9b52a7419c355046ec6f0c748978cdd794eba22775dea08923f03e03a</code></td></tr>
+        <tr><td>المثبّت</td><td><code>Inno Setup 7</code> — 52,339,913 بايت (49.9 MB)</td></tr>
+        <tr><td>بصمة SHA256</td><td><code id="sha256b" style="word-break:break-all">1ce8c3ddc4ed1907f52af132a24447ff99dfd007a5b9642dc1e0986366e3f5c8</code></td></tr>
       </tbody>
     </table>
   </section>
@@ -480,16 +488,16 @@ if (logoEl) logoEl.src = 'data:image/png;base64,' + APP_LOGO_B64;
 /* =====================================================================
    ======  رابط التحميل — عدّل هذا السطر فقط  ==========================
    احتمال (1) الملف على GitHub Releases (رابط مباشر):
-       const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.0/CompanyCatalog-Setup.exe';
+       const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.1/CompanyCatalog-Setup.exe';
    احتمال (2) الملف بجوار الصفحة (لو رفعته مع index.html على Pages):
        const DOWNLOAD_URL = './CompanyCatalog-Setup.exe';
    ===================================================================== */
-const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.0/CompanyCatalog-Setup.exe';
+const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.1/CompanyCatalog-Setup.exe';
 
 /* إعدادات اختيارية: رقم النسخة وحجم الملف (حتى لا تحتاج لتعديل HTML) */
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.1.1';
 const FILE_SIZE   = '49.9 MB';
-const SHA256      = '65db57d9b52a7419c355046ec6f0c748978cdd794eba22775dea08923f03e03a';
+const SHA256      = '1ce8c3ddc4ed1907f52af132a24447ff99dfd007a5b9642dc1e0986366e3f5c8';
 
 /* تطبيق الإعدادات على الصفحة */
 document.addEventListener('DOMContentLoaded', function () {
