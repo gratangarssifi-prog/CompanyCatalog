@@ -75,6 +75,11 @@
   }
   .btn:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(37,99,235,.5);filter:brightness(1.05);text-decoration:none}
   .btn svg{width:22px;height:22px}
+  .btn.ghost{
+    background:transparent;color:var(--txt);border:2px solid var(--card-brd);
+    box-shadow:none;font-size:16px;padding:13px 26px;font-weight:700;
+  }
+  .btn.ghost:hover{border-color:var(--brand);color:var(--brand);box-shadow:none;filter:none}
   .meta{color:var(--muted);font-size:13.5px}
   .meta code{background:var(--card);border:1px solid var(--card-brd);padding:2px 8px;border-radius:7px;color:var(--txt)}
 
@@ -194,18 +199,24 @@
   </p>
 
   <div class="cta">
-    <a class="btn" id="download-btn" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.2/CompanyCatalog-Setup.exe" download>
+    <a class="btn" id="download-btn" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.3/CompanyCatalog-Setup.exe" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
         <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
       </svg>
       تحميل CompanyCatalog-Setup.exe
     </a>
+    <a class="btn ghost" id="download-zip-btn" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.3/CompanyCatalog.zip" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/>
+      </svg>
+      نسخة محمولة (ZIP) — بديل عند حظر المتصفح لملف exe
+    </a>
     <span class="meta">
-      النسخة <code id="ver-label">1.1.2</code> · نظام <code>Windows 10 / 11</code> ·
-      الحجم <code id="size-label">49.9 MB</code> · مثبّت Inno Setup
+      النسخة <code id="ver-label">1.1.3</code> · نظام <code>Windows 10 / 11</code> ·
+      حجم المثبّت <code id="size-label">49.9 MB</code> · حجم الحزمة <code id="zip-size-label">70.7 MB</code>
     </span>
-    <span class="meta">النسخة المحمولة (ZIP) متاحة أيضاً في نفس الإصدار — رابطها أسفل.</span>
+    <span class="meta">حظر المتصفح أو Windows التنبيه عند فتح الملف؟ تعليمات السماح بالملف موضّحة في قسم «تحميل النسخة».</span>
   </div>
 </div>
 
@@ -259,35 +270,49 @@
       <p>
         الرابط الحالي يشير إلى ملف <code>CompanyCatalog-Setup.exe</code> في إصدار <code>v1.0</code> على GitHub Releases. عند إصدار نسخة جديدة، غيّر <code>const DOWNLOAD_URL</code> في وسم <code>&lt;script&gt;</code> بالأسفل.
       </p>
-      <code>const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.2/CompanyCatalog-Setup.exe';</code>
+      <code>const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.3/CompanyCatalog-Setup.exe';</code>
     </div>
 
     <div class="grid">
       <div class="card">
-        <h3><span class="ico">⬇️</span> رابط مباشر</h3>
-        <p>زر التحميل في الأعلى يشير إلى هذا الرابط. اضغطه على أي جهاز لتحميل الملف.</p>
-        <p style="margin-top:10px"><a id="direct-link" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.2/CompanyCatalog-Setup.exe" download>CompanyCatalog-Setup.exe</a></p>
+        <h3><span class="ico">1️⃣</span> الخيار الأول: المثبّت (.exe)</h3>
+        <p>يُثبّت التطبيق في <code>C:\Users\&lt;اسمك&gt;\AppData\Local\Programs\CompanyCatalog</code>، وينشئ اختصاراً على سطح المكتب وفي قائمة ابدأ.</p>
+        <p style="margin-top:10px"><a id="direct-link" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.3/CompanyCatalog-Setup.exe" download>CompanyCatalog-Setup.exe</a> · <code id="size-label">49.9 MB</code></p>
+      </div>
+      <div class="card">
+        <h3><span class="ico">2️⃣</span> الخيار الثاني: الحزمة (.zip)</h3>
+        <p>بديل كامل عند حظر المتصفح لملف <code>exe</code>: نفس البرنامج بلا تثبيت — فك الضغط ثم شغّل <code>CompanyCatalog.exe</code>.</p>
+        <p style="margin-top:10px">
+          <a id="zip-link" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.3/CompanyCatalog.zip" download>CompanyCatalog.zip</a>
+          · <code id="zip-size-label">70.7 MB</code> · SHA256 <code id="zip-sha256">1a2fbc8e…a7417</code>
+        </p>
       </div>
       <div class="card">
         <h3><span class="ico">🔐</span> التحقق من السلامة</h3>
         <p>قارن البصمة التالية بعد التحميل مع <code>certutil -hashfile CompanyCatalog-Setup.exe SHA256</code>.</p>
         <div class="hashbox" style="margin-top:12px">
-          <code id="sha256">b41b745986a0d75067014980937c6629d58300c8b9a41625773c588d519ba0b1</code>
+          <code id="sha256">593e2a56bd65c9fa8d00fa8cee861e8d388fe50bcc8c7813a511c87258c27da2</code>
           <button class="copybtn" id="copy-sha" type="button">نسخ</button>
         </div>
       </div>
       <div class="card">
-        <h3><span class="ico">📦</span> محتوى الحزمة</h3>
-        <p><code>CompanyCatalog.exe</code> + مجلد <code>_internal</code> (مكتبة Python وQt) + <code>assets</code> + <code>styles.qss</code>.</p>
-        <p style="margin-top:10px">لا يحتوي أي بيانات شخصية — قاعدة البيانات تُنشأ عند أول تشغيل: داخل مجلد التثبيت إن كان قابلاً للكتابة، وإلا تلقائياً في <code>%LOCALAPPDATA%\CompanyCatalog</code>.</p>
+        <h3><span class="ico">🛡️</span> المتصفح أو Windows حذّر من الملف؟</h3>
+        <p><strong>المتصفح:</strong> إذا لم يبدأ التنزيل أو ظهر تحذير «ملف ضار»:</p>
+        <ul style="margin:8px 0 0;padding-right:20px">
+          <li>في Chrome/Edge: اضغط على أيقونة التنزيل في أعلى اليمين ← «الاحتفاظ» (Keep).</li>
+          <li>أو استخدم زر <strong>«نسخة محمولة (ZIP)»</strong> أعلاه — المتصفح لا يحجب الملفات المضغوطة.</li>
+        </ul>
+        <p style="margin-top:10px"><strong>Windows SmartScreen:</strong> الملف غير موقّع رقمياً، فتظهر رسالة «Windows protected your PC»:</p>
+        <ul style="margin:8px 0 0;padding-right:20px">
+          <li>اضغط <strong>More info</strong> ← <strong>Run anyway</strong>.</li>
+          <li>في Windows 11: اضغط <strong>More info</strong> ثم <strong>Run anyway</strong> (تشغيل على أي حال).</li>
+        </ul>
+        <p style="margin-top:10px">هذا متوقّع لأي تطبيق غير موقّع. بصمة SHA256 أعلاه تثبت أن الملف هو الملف المنشور بالضبط.</p>
       </div>
       <div class="card">
-        <h3><span class="ico">🗜️</span> نسخة محمولة (بدون تثبيت)</h3>
-        <p>نفس البرنامج في ملف <code>CompanyCatalog.zip</code> — فك الضغط فقط ثم شغّل <code>CompanyCatalog.exe</code>، دون تثبيت ولا صلاحيات.</p>
-        <p style="margin-top:10px">
-          <a href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.2/CompanyCatalog.zip" download>CompanyCatalog.zip</a>
-          · 70.7 MB · SHA256 <code>28ef8596…e167</code>
-        </p>
+        <h3><span class="ico">📦</span> محتوى الحزمة</h3>
+        <p><code>CompanyCatalog.exe</code> + مجلد <code>_internal</code> (مكتبة Python وQt) + <code>assets</code> + <code>styles.qss</code>.</p>
+        <p style="margin-top:10px">لا يحتوي أي بيانات شخصية — قاعدة البيانات تُنشأ عند أول تشغيل: داخل مجلد التثبيت إن كان قابلاً للكتابة، وإلا تلقائياً في <code>%LOCALAPPDATA%\CompanyCatalog</code> (ويمكن فتحه من داخل التطبيق: الإعدادات ← «فتح مجلد بيانات التطبيق»).</p>
       </div>
     </div>
   </section>
@@ -322,23 +347,33 @@
       لأن التطبيق غير موقّع رقمياً قد تظهر رسالة «Windows protected your PC».
       اضغط <code>More info</code> ← <code>Run anyway</code>. هذا متوقّع لأي تطبيق Python غير موقّع.
     </div>
+    <div class="note">
+      <strong>المتصفح رفض تنزيل الملف exe؟</strong>
+      اختر زر <strong>«نسخة محمولة (ZIP)»</strong> في الأعلى (المتصفح لا يحجب الملفات المضغوطة)،
+      أو في Chrome/Edge اضغط أيقونة التنزيل ← <strong>«الاحتفاظ»</strong> (Keep).
+      وفي كل الحالات تحقّق من بصمة SHA256 بعد التنزيل للتأكد أن الملف سليم وبلا تعديل.
+    </div>
     <div class="ok">
       <strong>أين تُحفظ بياناتك؟</strong>
       في ملف <code>company_catalog.db</code> بجانب <code>CompanyCatalog.exe</code>، ومعه مجلد <code>backups</code> للنسخ الاحتياطية.
       إن كان مجلد البرنامج غير قابل للكتابة، ينقل التطبيق تلقائياً إلى <code>%LOCALAPPDATA%\CompanyCatalog</code> ويخبرك بذلك في أول تشغيل.
+      ويمكنك فتح هذا المجلد في أي وقت من داخل التطبيق: <code>الإعدادات</code> ← «فتح مجلد بيانات التطبيق».
       انسخ هذا الملف لنقل التطبيق كاملاً إلى جهاز آخر.
     </div>
     <div class="note">
-      <strong>ما الجديد في هذه النسخة (v1.1.2)؟</strong>
-      <strong>تبديل فوري بين الحسابات بالكود:</strong> في <code>الإعدادات</code> ← «كودي وتبديل الحساب» —
-      اعرض كودك ونسخه، وأدخل كود حساب آخر واضغط «تفعيل الكود» لتنتقل فوراً إلى الكتالوج ذاك
-      (بصلاحية عرض وتعديل وحذف كاملة) وتُزامَن تعديلاتك تلقائياً، ثم «العودة إلى كودي» للرجوع.
-      المحاسبة الأساسية تُحفظ مشفّرةً عبر <code>Windows DPAPI</code> (لا يقرأها إلا نفس المستخدم على نفس الجهاز)،
-      وسجلات كل حساب وطابور المزامنة معزولة تماماً بمفتاح الحساب فلا تتداخل.
+      <strong>ما الجديد في هذه النسخة (v1.1.3)؟</strong>
+      <strong>إصلاح عدم وصول البيانات بين الجهازين:</strong> كان التطبيق يرفع التعديلات الجديدة فقط،
+      فتُبقى المنتجات والتصنيفات الموجودة مسبقاً خارج السحابة، ويبقى جدول <code>catalog_records</code> فارغاً
+      رغم نجاح «اختبار الاتصال». صار الآن أول ربط سحابي يرفع كل بياناتك المحلية دفعةً واحدة،
+      وينبّهك «سجل المزامنة» بأي خطأ (رفض المفتاح، سياسات الأمان، الدوال غير مثبّتة) بدل الفشل الصامت.
+      كما صار المفتاح العام يُقبل بالصيغتين القديمة (‏<code>eyJ…</code>) والجديدة (‏<code>sb_publishable_…</code>)،
+      وضُبط مسار احتياطي يعمل مباشرة على الجدول إن لم تكن دوال المزامنة مثبّتة.
       <br>
-      كما أن الإصدار v1.1.1 أصلح المزامنة السحابية التي كانت لا تعمل: كان خيط المزامنة لا ينتهي بعد أول دورة
-      (فتُرفض كل دورة لاحقة)، وكان ضبط بيانات Supabase ممكناً فقط بتعديل ملف المصدر داخل الحزمة —
-      صار الآن خانتان في <code>الإعدادات</code> مع زر «اختبار الاتصال»، والمزامنة تبقى تلقائية وصامتة بلا زر ولا شارة.
+      <strong>تثبيت أسهل:</strong> بيانات تعريفية نظيفة داخل الملف التنفيذي (الاسم والوصف ورقم النسخة في خصائص الملف)،
+      اختصار سطح المكتب مفعّل افتراضياً، وزر «فتح مجلد بيانات التطبيق» داخل الإعدادات للوصول إلى قاعدة البيانات والصور بسهولة.
+      <br>
+      كما أن الإصدار v1.1.2 أضاف التبديل الفوري بين الحسابات بالكود (بصلاحية تعديل كاملة، وسجلات معزولة لكل حساب)،
+      والإصدار v1.1.1 أصلح المزامنة السحابية التي كانت لا تعمل.
     </div>
   </section>
 </div>
@@ -362,7 +397,7 @@
       <div class="step">
         <h4>تأكد من الرابط</h4>
         <p>بعد النشر يصبح رابط الملف المباشر جاهزاً ويعمل زر التحميل في هذه الصفحة:</p>
-        <div class="codeblock">https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.2/CompanyCatalog-Setup.exe</div>
+        <div class="codeblock">https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.3/CompanyCatalog-Setup.exe</div>
       </div>
       <div class="step">
         <h4>عند إصدار نسخة جديدة</h4>
@@ -428,7 +463,7 @@
         <tr><td>الأيقونة</td><td><code>assets\app.ico</code> — 10 مقاسات (16 → 256)</td></tr>
         <tr><td>البناء</td><td><code>python -m PyInstaller --onedir --icon</code></td></tr>
         <tr><td>المثبّت</td><td><code>Inno Setup 7</code> — 52,351,127 بايت (49.9 MB)</td></tr>
-        <tr><td>بصمة SHA256</td><td><code id="sha256b" style="word-break:break-all">b41b745986a0d75067014980937c6629d58300c8b9a41625773c588d519ba0b1</code></td></tr>
+        <tr><td>بصمة SHA256</td><td><code id="sha256b" style="word-break:break-all">593e2a56bd65c9fa8d00fa8cee861e8d388fe50bcc8c7813a511c87258c27da2</code></td></tr>
       </tbody>
     </table>
   </section>
@@ -493,30 +528,38 @@ if (logoEl) logoEl.src = 'data:image/png;base64,' + APP_LOGO_B64;
 /* =====================================================================
    ======  رابط التحميل — عدّل هذا السطر فقط  ==========================
    احتمال (1) الملف على GitHub Releases (رابط مباشر):
-       const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.2/CompanyCatalog-Setup.exe';
+       const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.3/CompanyCatalog-Setup.exe';
    احتمال (2) الملف بجوار الصفحة (لو رفعته مع index.html على Pages):
        const DOWNLOAD_URL = './CompanyCatalog-Setup.exe';
    ===================================================================== */
-const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.2/CompanyCatalog-Setup.exe';
+const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.3/CompanyCatalog-Setup.exe';
 
 /* إعدادات اختيارية: رقم النسخة وحجم الملف (حتى لا تحتاج لتعديل HTML) */
-const APP_VERSION = '1.1.2';
+const APP_VERSION = '1.1.3';
 const FILE_SIZE   = '49.9 MB';
-const SHA256      = 'b41b745986a0d75067014980937c6629d58300c8b9a41625773c588d519ba0b1';
+const ZIP_FILE_SIZE = '70.7 MB';
+const ZIP_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.3/CompanyCatalog.zip';
+const SHA256      = '593e2a56bd65c9fa8d00fa8cee861e8d388fe50bcc8c7813a511c87258c27da2';
 
 /* تطبيق الإعدادات على الصفحة */
 document.addEventListener('DOMContentLoaded', function () {
   var btn   = document.getElementById('download-btn');
   var link  = document.getElementById('direct-link');
+  var zipBtn= document.getElementById('download-zip-btn');
+  var zipLk = document.getElementById('zip-link');
   var ver   = document.getElementById('ver-label');
   var size  = document.getElementById('size-label');
+  var zipSize = document.getElementById('zip-size-label');
   var sha   = document.getElementById('sha256');
   var shaB  = document.getElementById('sha256b');
 
   if (btn)  { btn.setAttribute('href', DOWNLOAD_URL); btn.setAttribute('download', 'CompanyCatalog-Setup.exe'); }
   if (link) { link.setAttribute('href', DOWNLOAD_URL); link.setAttribute('download', 'CompanyCatalog-Setup.exe'); }
+  if (zipBtn){ zipBtn.setAttribute('href', ZIP_URL); zipBtn.setAttribute('download', 'CompanyCatalog.zip'); }
+  if (zipLk){ zipLk.setAttribute('href', ZIP_URL); zipLk.setAttribute('download', 'CompanyCatalog.zip'); }
   if (ver)  { ver.textContent = APP_VERSION; }
   if (size) { size.textContent = FILE_SIZE; }
+  if (zipSize) { zipSize.textContent = ZIP_FILE_SIZE; }
   if (sha)  { sha.textContent = SHA256; }
   if (shaB) { shaB.textContent = SHA256; }
 
