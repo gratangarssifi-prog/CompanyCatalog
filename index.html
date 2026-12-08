@@ -275,9 +275,9 @@
     <p class="lead">ملف واحد يحتوي كل شيء: البرنامج، مكتبة Qt، ملفات التصميم، والأيقونة.</p>
 
     <div class="placeholder">
-      <h3>⚠️ مكان رابط التحميل — الرابط الحالي مفعّل (عدّله فقط عند تغيير الإصدار)</h3>
+      <h3>⚠️ مكان رابط التحميل — الروابط الحالية مفعّلة (عدّلها فقط عند تغيير الإصدار)</h3>
       <p>
-        الرابط الحالي يشير إلى ملف <code>CompanyCatalog-Setup.exe</code> في إصدار <code>v1.0</code> على GitHub Releases. عند إصدار نسخة جديدة، غيّر <code>const DOWNLOAD_URL</code> في وسم <code>&lt;script&gt;</code> بالأسفل.
+        الروابط الحالية تشير إلى ملف <code>CompanyCatalog-Setup.exe</code> وملف <code>CompanyCatalog.zip</code> وملف <code>CompanyCatalog.apk</code> في إصدار <code>v1.2.0</code> على GitHub Releases. عند إصدار نسخة جديدة، غيّر <code>const DOWNLOAD_URL</code> و<code>const ZIP_URL</code> و<code>const APK_URL</code> في وسم <code>&lt;script&gt;</code> بالأسفل.
       </p>
       <code>const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.2.0/CompanyCatalog-Setup.exe';</code>
     </div>
@@ -293,7 +293,7 @@
         <p>بديل كامل عند حظر المتصفح لملف <code>exe</code>: نفس البرنامج بلا تثبيت — فك الضغط ثم شغّل <code>CompanyCatalog.exe</code>.</p>
         <p style="margin-top:10px">
           <a id="zip-link" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.2.0/CompanyCatalog.zip" download>CompanyCatalog.zip</a>
-          · <code id="zip-size-label">70.7 MB</code> · SHA256 <code id="zip-sha256">4dd9bdb8…b833274</code>
+          · <code id="zip-size-label">70.7 MB</code> · SHA256 <code id="zip-sha256" style="word-break:break-all">4dd9bdb8606ab6bb33182c58da874649e38f9f2f992a905e9f966cd6fb833274</code>
         </p>
       </div>
       <div class="card">
@@ -413,8 +413,8 @@
       <strong>تثبيت أسهل:</strong> بيانات تعريفية نظيفة داخل الملف التنفيذي (الاسم والوصف ورقم النسخة في خصائص الملف)،
       اختصار سطح المكتب مفعّل افتراضياً، وزر «فتح مجلد بيانات التطبيق» داخل الإعدادات للوصول إلى قاعدة البيانات والصور بسهولة.
       <br>
-      كما أن الإصدار v1.1.3 أضاف الإصلاح الأول للمزامنة بين الجهازين والتثبيت الأسهل،
-      والإصدار v1.1.2 أضاف التبديل الفوري بين الحسابات، والإصدار v1.1.1 أصلح المزامنة السحابية التي كانت لا تعمل.
+      كما أن الإصدار v1.1.3 أضاف إصلاح المزامنة بين الجهازين والتثبيت الأسهل،
+      والإصدار v1.1.2 أضاف التبديل الفوري بين الحسابات — وقد حلّ محلّهما نظام «كود نقل الحساب» الكامل في الإصدار v1.2.0.
     </div>
   </section>
 </div>
@@ -504,7 +504,9 @@
         <tr><td>الأيقونة</td><td><code>assets\app.ico</code> — 10 مقاسات (16 → 256)</td></tr>
         <tr><td>البناء</td><td><code>python -m PyInstaller --onedir --icon</code></td></tr>
         <tr><td>المثبّت</td><td><code>Inno Setup 7</code> — 52,366,954 بايت (49.9 MB)</td></tr>
-        <tr><td>بصمة SHA256</td><td><code id="sha256b" style="word-break:break-all">b6087ced5d2298b22df6d0392b88b94659c18685ed4f026a94d4637813f800f7</code></td></tr>
+        <tr><td>بصمة SHA256 — المثبّت</td><td><code id="sha256b" style="word-break:break-all">b6087ced5d2298b22df6d0392b88b94659c18685ed4f026a94d4637813f800f7</code></td></tr>
+        <tr><td>بصمة SHA256 — الحزمة (.zip)</td><td><code id="zip-sha256b" style="word-break:break-all">4dd9bdb8606ab6bb33182c58da874649e38f9f2f992a905e9f966cd6fb833274</code></td></tr>
+        <tr><td>بصمة SHA256 — أندرويد (.apk)</td><td><code id="apk-sha256b" style="word-break:break-all">9c4442b9400ec50ef5a84e2a549a138380af80415999bc6d34c0ed4701775832</code></td></tr>
       </tbody>
     </table>
   </section>
@@ -581,6 +583,7 @@ const FILE_SIZE   = '49.9 MB';
 const ZIP_FILE_SIZE = '70.7 MB';
 const ZIP_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.2.0/CompanyCatalog.zip';
 const SHA256      = 'b6087ced5d2298b22df6d0392b88b94659c18685ed4f026a94d4637813f800f7';
+const ZIP_SHA256  = '4dd9bdb8606ab6bb33182c58da874649e38f9f2f992a905e9f966cd6fb833274';
 
 /* نسخة الهاتف (أندرويد) */
 const APK_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.2.0/CompanyCatalog.apk';
@@ -600,6 +603,9 @@ document.addEventListener('DOMContentLoaded', function () {
   var ver   = document.getElementById('ver-label');
   var size  = document.getElementById('size-label');
   var zipSize = document.getElementById('zip-size-label');
+  var zipSha  = document.getElementById('zip-sha256');
+  var zipShaB = document.getElementById('zip-sha256b');
+  var apkShaB = document.getElementById('apk-sha256b');
   var sha   = document.getElementById('sha256');
   var shaB  = document.getElementById('sha256b');
 
@@ -614,6 +620,9 @@ document.addEventListener('DOMContentLoaded', function () {
   if (ver)  { ver.textContent = APP_VERSION; }
   if (size) { size.textContent = FILE_SIZE; }
   if (zipSize) { zipSize.textContent = ZIP_FILE_SIZE; }
+  if (zipSha)  { zipSha.textContent = ZIP_SHA256; }
+  if (zipShaB) { zipShaB.textContent = ZIP_SHA256; }
+  if (apkShaB) { apkShaB.textContent = APK_SHA256; }
   if (sha)  { sha.textContent = SHA256; }
   if (shaB) { shaB.textContent = SHA256; }
 
