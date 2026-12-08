@@ -195,28 +195,36 @@
   <h1>CompanyCatalog</h1>
   <p class="sub">
     تطبيق سطح مكتب لإدارة كتالوج المنتجات وحساب مبيعات المتجر —
-    بواجهة عربية RTL، رمز دخول محمي، وقاعدة بيانات SQLite على جهازك وحده.
+    بواجهة عربية RTL، كود نقل عشوائي لكل حساب، وقاعدة بيانات SQLite على جهازك وحده.
   </p>
 
   <div class="cta">
-    <a class="btn" id="download-btn" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.3/CompanyCatalog-Setup.exe" download>
+    <a class="btn" id="download-btn" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.2.0/CompanyCatalog-Setup.exe" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
         <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
       </svg>
-      تحميل CompanyCatalog-Setup.exe
+      تحميل نسخة الكمبيوتر (Setup.exe)
     </a>
-    <a class="btn ghost" id="download-zip-btn" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.3/CompanyCatalog.zip" download>
+    <a class="btn ghost" id="download-apk-btn" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.2.0/CompanyCatalog.apk" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 19h2"/>
+      </svg>
+      تحميل نسخة الهاتف (Android APK)
+    </a>
+    <a class="btn ghost" id="download-zip-btn" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.2.0/CompanyCatalog.zip" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/>
       </svg>
       نسخة محمولة (ZIP) — بديل عند حظر المتصفح لملف exe
     </a>
     <span class="meta">
-      النسخة <code id="ver-label">1.1.3</code> · نظام <code>Windows 10 / 11</code> ·
+      النسخة <code id="ver-label">1.2.0</code> ·
+      ويندوز <code>Windows 10 / 11</code> · أندرويد <code>Android 7+</code> ·
       حجم المثبّت <code id="size-label">49.9 MB</code> · حجم الحزمة <code id="zip-size-label">70.7 MB</code>
     </span>
     <span class="meta">حظر المتصفح أو Windows التنبيه عند فتح الملف؟ تعليمات السماح بالملف موضّحة في قسم «تحميل النسخة».</span>
+    <span class="meta">تثبيت ملف APK على الهاتف؟ تعليمات السماح بالتثبيت موضّحة في قسم «تحميل النسخة».</span>
   </div>
 </div>
 
@@ -227,8 +235,9 @@
     <p class="lead">كل شيء محلي: لا خوادم، لا حسابات، لا تتبّع.</p>
     <div class="grid">
       <div class="card">
-        <h3><span class="ico">🔐</span> رمز دخول آمن</h3>
-        <p>أرقام وحروف، 4 خانات فأكثر، يُخزَّن كـ PBKDF2‑SHA256 مع ملح عشوائي — لا تُحفظ كلمة المرور أبداً.</p>
+        <h3><span class="ico">🔐</span> كود نقل عشوائي</h3>
+        <p>حروف كبيرة وأرقام (8 إلى 12 خانة) يُولَّد عشوائياً لكل حساب — هو هوية الحساب على كل الأجهزة،
+           ويُخزَّن مشفّراً على جهازك، ويُشتق منه مفتاح المزامنة.</p>
       </div>
       <div class="card">
         <h3><span class="ico">🖼️</span> صور المنتجات</h3>
@@ -270,28 +279,49 @@
       <p>
         الرابط الحالي يشير إلى ملف <code>CompanyCatalog-Setup.exe</code> في إصدار <code>v1.0</code> على GitHub Releases. عند إصدار نسخة جديدة، غيّر <code>const DOWNLOAD_URL</code> في وسم <code>&lt;script&gt;</code> بالأسفل.
       </p>
-      <code>const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.3/CompanyCatalog-Setup.exe';</code>
+      <code>const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.2.0/CompanyCatalog-Setup.exe';</code>
     </div>
 
     <div class="grid">
       <div class="card">
         <h3><span class="ico">1️⃣</span> الخيار الأول: المثبّت (.exe)</h3>
         <p>يُثبّت التطبيق في <code>C:\Users\&lt;اسمك&gt;\AppData\Local\Programs\CompanyCatalog</code>، وينشئ اختصاراً على سطح المكتب وفي قائمة ابدأ.</p>
-        <p style="margin-top:10px"><a id="direct-link" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.3/CompanyCatalog-Setup.exe" download>CompanyCatalog-Setup.exe</a> · <code id="size-label">49.9 MB</code></p>
+        <p style="margin-top:10px"><a id="direct-link" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.2.0/CompanyCatalog-Setup.exe" download>CompanyCatalog-Setup.exe</a> · <code id="size-label">49.9 MB</code></p>
       </div>
       <div class="card">
         <h3><span class="ico">2️⃣</span> الخيار الثاني: الحزمة (.zip)</h3>
         <p>بديل كامل عند حظر المتصفح لملف <code>exe</code>: نفس البرنامج بلا تثبيت — فك الضغط ثم شغّل <code>CompanyCatalog.exe</code>.</p>
         <p style="margin-top:10px">
-          <a id="zip-link" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.3/CompanyCatalog.zip" download>CompanyCatalog.zip</a>
-          · <code id="zip-size-label">70.7 MB</code> · SHA256 <code id="zip-sha256">1a2fbc8e…a7417</code>
+          <a id="zip-link" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.2.0/CompanyCatalog.zip" download>CompanyCatalog.zip</a>
+          · <code id="zip-size-label">70.7 MB</code> · SHA256 <code id="zip-sha256">4dd9bdb8…b833274</code>
         </p>
+      </div>
+      <div class="card">
+        <h3><span class="ico">📱</span> الخيار الثالث: نسخة الهاتف (.apk)</h3>
+        <p>نسخة أندرويد كاملة بنفس الميزات — بطاقات المنتجات، المخزون، التصنيفات، البحث، القفل، والمزامنة مع الكمبيوتر.</p>
+        <p style="margin-top:10px">
+          <a id="apk-link" href="https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.2.0/CompanyCatalog.apk" download>CompanyCatalog.apk</a>
+          · <code id="apk-size-label">3.0 MB</code> · SHA256 <code id="apk-sha256">9c4442b9…1775832</code>
+        </p>
+        <p style="margin-top:10px"><strong>للمزامنة مع الكمبيوتر:</strong> افتح الإعدادات في النسختين، وادخل نفس <strong>كود نقل الحساب</strong> — ثم يتشارك الجهازان المخزون والبطاقات فوراً عبر Supabase.</p>
+      </div>
+      <div class="card">
+        <h3><span class="ico">🤖</span> تثبيت ملف APK على الهاتف</h3>
+        <p>أندرويد يمنع تثبيت الملفات من المتصفح افتراضياً (حماية من التطبيقات الخبيثة). الخطوات:</p>
+        <ul style="margin:8px 0 0;padding-right:20px">
+          <li>نزّل ملف <code>CompanyCatalog.apk</code> على الهاتف من هذه الصفحة.</li>
+          <li>افتح مجلد «التنزيلات» في تطبيق الملفات، واضغط على الملف.</li>
+          <li>إذا ظهرت رسالة «منع التثبيت من هذا المصدر» ⇒ افتح <strong>الإعدادات ← التطبيقات ← الوصول الخاص للتطبيقات ← تثبيت تطبيقات غير معروفة</strong> وفعّل الخيار لتطبيق المتصفح أو الملفات.</li>
+          <li>عد إلى الملف واضغط <strong>تثبيت</strong> (Install).</li>
+          <li>عند التشغيل أول مرة، اسمح للتطبيق بالوصول إلى الإنترنت (إذن INTERNET) للمزامنة مع السحابة.</li>
+        </ul>
+        <p style="margin-top:10px">إن رفض الهاتف التثبيت، فهذا غالباً لأن إعدادات «تثبيت غير معروف» غير مفعّلة — أو بسبب نوع الملف: مخرجات <code>debug</code> أسهل في التثبيت من النسخة الموقّعة.</p>
       </div>
       <div class="card">
         <h3><span class="ico">🔐</span> التحقق من السلامة</h3>
         <p>قارن البصمة التالية بعد التحميل مع <code>certutil -hashfile CompanyCatalog-Setup.exe SHA256</code>.</p>
         <div class="hashbox" style="margin-top:12px">
-          <code id="sha256">593e2a56bd65c9fa8d00fa8cee861e8d388fe50bcc8c7813a511c87258c27da2</code>
+          <code id="sha256">b6087ced5d2298b22df6d0392b88b94659c18685ed4f026a94d4637813f800f7</code>
           <button class="copybtn" id="copy-sha" type="button">نسخ</button>
         </div>
       </div>
@@ -338,7 +368,7 @@
       </div>
       <div class="step">
         <h4>ابدأ العمل</h4>
-        <p>شغّل <code>CompanyCatalog.exe</code> من قائمة ابدأ أو من مجلد التثبيت. عند أول تشغيل سيطلب منك إنشاء رمز دخول (4 خانات فأكثر) واسم المتجر، ثم تبدأ بإضافة المنتجات واستخدام «حاسبة العميل».</p>
+        <p>شغّل <code>CompanyCatalog.exe</code> من قائمة ابدأ أو من مجلد التثبيت. عند أول تشغيل سيطلب منك إنشاء كود نقل حساب (حروف كبيرة وأرقام، 8 إلى 12 خانة) واسم المتجر، ثم تبدأ بإضافة المنتجات واستخدام «حاسبة العميل».</p>
       </div>
     </div>
 
@@ -361,7 +391,18 @@
       انسخ هذا الملف لنقل التطبيق كاملاً إلى جهاز آخر.
     </div>
     <div class="note">
-      <strong>ما الجديد في هذه النسخة (v1.1.3)؟</strong>
+      <strong>ما الجديد في هذه النسخة (v1.2.0)؟</strong>
+      <strong>نظام كود نقل الحساب الجديد:</strong> حُذف نظام الأكواد القصيرة القديمة ورمز فتح التطبيق بالكامل،
+      وصار لكل حساب «كود نقل» عشوائي من حروف كبيرة وأرقام (8–12 خانة) هو هويّته على كل الأجهزة.
+      في الإعدادات: «كود حسابي الحالي» مع «نسخ» و«توليد كود جديد»، وخانة «إدخال كود حساب آخر» مع «انتقال إلى الحساب»،
+      وزر «العودة إلى حسابي». نفس الكود على أي جهاز ⇒ نفس الحساب وبياناته، دون أي تطبيق خارجي.
+      <br>
+      <strong>عزل البيانات والمزامنة:</strong> القراءة والكتابة في <code>catalog_records</code> وطابور <code>pending_sync</code>
+      مربوطة الآن بكود النقل النشط وحده، مع حفظ الكود الأساسي والكود المنقول إليه بشكل منفصل.
+      <br>
+      <strong>إصلاح انهيار عند الإغلاق:</strong> كانت رسالة «خيط أُتلف وهو يعمل» تظهر عند إغلاق التطبيق أثناء المزامنة —
+      صارت الإلغاء التعاوني مع انتظار كل الخيوط، فلا انهيار ولا فقدان بيانات.
+      <br>
       <strong>إصلاح عدم وصول البيانات بين الجهازين:</strong> كان التطبيق يرفع التعديلات الجديدة فقط،
       فتُبقى المنتجات والتصنيفات الموجودة مسبقاً خارج السحابة، ويبقى جدول <code>catalog_records</code> فارغاً
       رغم نجاح «اختبار الاتصال». صار الآن أول ربط سحابي يرفع كل بياناتك المحلية دفعةً واحدة،
@@ -372,8 +413,8 @@
       <strong>تثبيت أسهل:</strong> بيانات تعريفية نظيفة داخل الملف التنفيذي (الاسم والوصف ورقم النسخة في خصائص الملف)،
       اختصار سطح المكتب مفعّل افتراضياً، وزر «فتح مجلد بيانات التطبيق» داخل الإعدادات للوصول إلى قاعدة البيانات والصور بسهولة.
       <br>
-      كما أن الإصدار v1.1.2 أضاف التبديل الفوري بين الحسابات بالكود (بصلاحية تعديل كاملة، وسجلات معزولة لكل حساب)،
-      والإصدار v1.1.1 أصلح المزامنة السحابية التي كانت لا تعمل.
+      كما أن الإصدار v1.1.3 أضاف الإصلاح الأول للمزامنة بين الجهازين والتثبيت الأسهل،
+      والإصدار v1.1.2 أضاف التبديل الفوري بين الحسابات، والإصدار v1.1.1 أصلح المزامنة السحابية التي كانت لا تعمل.
     </div>
   </section>
 </div>
@@ -397,7 +438,7 @@
       <div class="step">
         <h4>تأكد من الرابط</h4>
         <p>بعد النشر يصبح رابط الملف المباشر جاهزاً ويعمل زر التحميل في هذه الصفحة:</p>
-        <div class="codeblock">https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.3/CompanyCatalog-Setup.exe</div>
+        <div class="codeblock">https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.2.0/CompanyCatalog-Setup.exe</div>
       </div>
       <div class="step">
         <h4>عند إصدار نسخة جديدة</h4>
@@ -459,11 +500,11 @@
         <tr><td>نظام التشغيل</td><td><code>Windows 10 / 11</code> (64 بت)</td></tr>
         <tr><td>الواجهة</td><td><code>Python 3 + PySide6 (Qt 6)</code></td></tr>
         <tr><td>قاعدة البيانات</td><td><code>SQLite</code> — ملف واحد</td></tr>
-        <tr><td>تشفير رمز الدخول</td><td><code>PBKDF2-HMAC-SHA256</code> — 120,000 دورة + ملح عشوائي</td></tr>
+        <tr><td>حماية كود النقل</td><td><code>DPAPI</code> (تشفير ويندوز للجهاز) + اشتقاق المفتاح بـ <code>SHA-256</code></td></tr>
         <tr><td>الأيقونة</td><td><code>assets\app.ico</code> — 10 مقاسات (16 → 256)</td></tr>
         <tr><td>البناء</td><td><code>python -m PyInstaller --onedir --icon</code></td></tr>
-        <tr><td>المثبّت</td><td><code>Inno Setup 7</code> — 52,351,127 بايت (49.9 MB)</td></tr>
-        <tr><td>بصمة SHA256</td><td><code id="sha256b" style="word-break:break-all">593e2a56bd65c9fa8d00fa8cee861e8d388fe50bcc8c7813a511c87258c27da2</code></td></tr>
+        <tr><td>المثبّت</td><td><code>Inno Setup 7</code> — 52,366,954 بايت (49.9 MB)</td></tr>
+        <tr><td>بصمة SHA256</td><td><code id="sha256b" style="word-break:break-all">b6087ced5d2298b22df6d0392b88b94659c18685ed4f026a94d4637813f800f7</code></td></tr>
       </tbody>
     </table>
   </section>
@@ -528,18 +569,23 @@ if (logoEl) logoEl.src = 'data:image/png;base64,' + APP_LOGO_B64;
 /* =====================================================================
    ======  رابط التحميل — عدّل هذا السطر فقط  ==========================
    احتمال (1) الملف على GitHub Releases (رابط مباشر):
-       const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.3/CompanyCatalog-Setup.exe';
+       const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.2.0/CompanyCatalog-Setup.exe';
    احتمال (2) الملف بجوار الصفحة (لو رفعته مع index.html على Pages):
        const DOWNLOAD_URL = './CompanyCatalog-Setup.exe';
    ===================================================================== */
-const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.3/CompanyCatalog-Setup.exe';
+const DOWNLOAD_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.2.0/CompanyCatalog-Setup.exe';
 
 /* إعدادات اختيارية: رقم النسخة وحجم الملف (حتى لا تحتاج لتعديل HTML) */
-const APP_VERSION = '1.1.3';
+const APP_VERSION = '1.2.0';
 const FILE_SIZE   = '49.9 MB';
 const ZIP_FILE_SIZE = '70.7 MB';
-const ZIP_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.1.3/CompanyCatalog.zip';
-const SHA256      = '593e2a56bd65c9fa8d00fa8cee861e8d388fe50bcc8c7813a511c87258c27da2';
+const ZIP_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.2.0/CompanyCatalog.zip';
+const SHA256      = 'b6087ced5d2298b22df6d0392b88b94659c18685ed4f026a94d4637813f800f7';
+
+/* نسخة الهاتف (أندرويد) */
+const APK_URL = 'https://github.com/gratangarssifi-prog/CompanyCatalog/releases/download/v1.2.0/CompanyCatalog.apk';
+const APK_FILE_SIZE = '3.0 MB';
+const APK_SHA256 = '9c4442b9400ec50ef5a84e2a549a138380af80415999bc6d34c0ed4701775832';
 
 /* تطبيق الإعدادات على الصفحة */
 document.addEventListener('DOMContentLoaded', function () {
@@ -547,6 +593,10 @@ document.addEventListener('DOMContentLoaded', function () {
   var link  = document.getElementById('direct-link');
   var zipBtn= document.getElementById('download-zip-btn');
   var zipLk = document.getElementById('zip-link');
+  var apkBtn= document.getElementById('download-apk-btn');
+  var apkLk = document.getElementById('apk-link');
+  var apkSize = document.getElementById('apk-size-label');
+  var apkSha  = document.getElementById('apk-sha256');
   var ver   = document.getElementById('ver-label');
   var size  = document.getElementById('size-label');
   var zipSize = document.getElementById('zip-size-label');
@@ -557,6 +607,10 @@ document.addEventListener('DOMContentLoaded', function () {
   if (link) { link.setAttribute('href', DOWNLOAD_URL); link.setAttribute('download', 'CompanyCatalog-Setup.exe'); }
   if (zipBtn){ zipBtn.setAttribute('href', ZIP_URL); zipBtn.setAttribute('download', 'CompanyCatalog.zip'); }
   if (zipLk){ zipLk.setAttribute('href', ZIP_URL); zipLk.setAttribute('download', 'CompanyCatalog.zip'); }
+  if (apkBtn){ apkBtn.setAttribute('href', APK_URL); apkBtn.setAttribute('download', 'CompanyCatalog.apk'); }
+  if (apkLk){ apkLk.setAttribute('href', APK_URL); apkLk.setAttribute('download', 'CompanyCatalog.apk'); }
+  if (apkSize){ apkSize.textContent = APK_FILE_SIZE; }
+  if (apkSha){ apkSha.textContent = APK_SHA256; }
   if (ver)  { ver.textContent = APP_VERSION; }
   if (size) { size.textContent = FILE_SIZE; }
   if (zipSize) { zipSize.textContent = ZIP_FILE_SIZE; }
